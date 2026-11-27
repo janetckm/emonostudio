@@ -1,0 +1,36 @@
+.guide-panel .segmented { flex-wrap: wrap; }
+#particle-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.guide-panel .particle-view { height: 460px; background: #edf5fc; border-color: #b8cddd; }
+.guide-panel .particle-view .scene-legend { color: #345573; background: #eaf3fcf5; border-top: 1px solid #b8cddd; }
+.guide-panel .particle-view .scene-legend > span:last-child { color: #326547; }
+.particle-view .legend-dot { background: #72d5ff; box-shadow: 0 0 8px #39a9ff; }
+.guide-focus .particle-view { height: clamp(420px,48vh,640px); }
+.aetheria-overlay { position: absolute; inset: 0; pointer-events: none; color: #176681; }
+.guide-visual:not(.particle-view) .aetheria-overlay { display: none; }
+.aetheria-heading { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.aetheria-heading > div { display: flex; flex-direction: column; gap: 5px; }
+.aetheria-heading strong { font-family: Georgia,serif; font-size: 22px; letter-spacing: 3px; }
+.aetheria-heading > div > span { font-size: 8px; letter-spacing: 1.7px; }
+.aetheria-status { font-size: 8px; font-weight: 700; letter-spacing: 1px; padding: 9px 10px; border: 1px solid #087ba430; border-radius: 9px; background: #ecf7fcbb; }
+.aetheria-strings { position: absolute; bottom: 38px; left: 16px; right: 16px; display: grid; grid-template-columns: repeat(var(--string-count,4),minmax(0,1fr)); gap: 8px; }
+.aetheria-string { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 3px; border: 1px solid #087ba440; border-radius: 10px; background: #edf8fcbb; backdrop-filter: blur(12px); }
+.aetheria-string strong { font-size: 18px; font-weight: 700; }
+.aetheria-string span { font-size: 7px; letter-spacing: .7px; }
+.aetheria-string small { font-size: 9px; min-height: 11px; }
+.aetheria-string.is-sounding { background: #bbebf4e6; border-color: #087ba4; box-shadow: 0 0 18px #087ba430; }
+[data-theme="night"] .aetheria-overlay { color: var(--aether-ink,#b5f3ff); }
+[data-theme="night"] .aetheria-heading strong { text-shadow: 0 0 10px color-mix(in srgb,var(--aether-accent) 56%,transparent),0 0 20px color-mix(in srgb,var(--aether-accent) 40%,transparent); }
+[data-theme="night"] :is(.aetheria-status,.aetheria-string) { background: var(--aether-glass); border-color: var(--aether-border); box-shadow: 0 8px 24px color-mix(in srgb,var(--aether-accent) 10%,transparent); }
+[data-theme="night"] .aetheria-string.is-sounding { background: color-mix(in srgb,var(--aether-accent) 13%,transparent); border-color: var(--aether-accent); box-shadow: 0 0 18px color-mix(in srgb,var(--aether-accent) 31%,transparent); }
+[data-theme="night"] .aetheria-string small { color: var(--aether-muted,#a0e3f1); }
+@media (max-width:600px) {
+  .guide-panel .particle-view { height: 420px; }
+  .aetheria-heading { left: 12px; right: 12px; }
+  .aetheria-heading strong { font-size: 19px; }
+  .aetheria-heading > div > span { font-size: 7px; letter-spacing: 1px; }
+  .aetheria-strings { left: 10px; right: 10px; gap: 5px; }
+  .aetheria-string span { font-size: 6px; letter-spacing: .2px; }
+  .aetheria-string small { font-size: 8px; }
+  .guide-panel .guide-toolbar .segmented { width: 100%; }
+  .guide-panel .guide-toolbar .segmented button { flex: 1; padding: 9px 6px; }
+}

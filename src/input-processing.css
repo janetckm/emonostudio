@@ -1,0 +1,10 @@
+.pickup-cleanup { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
+.pickup-cleanup label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 11px; color: var(--ink); }
+.pickup-cleanup select { max-width: 65%; min-width: 0; }
+.pickup-cleanup .cleanup-toggle { justify-content: flex-start; }
+.pickup-cleanup input[type="range"] { min-width: 0; flex: 1; }
+.pickup-cleanup output { font-size: 10px; min-width: 42px; }
+.input-panel .pickup-cleanup p { font-size: 11px; line-height: 1.6; margin: 10px 0; }
+.pickup-cleanup #input-level-status { display: block; font-size: 11px; line-height: 1.5; color: #8d7040; }
+.pickup-cleanup .text-button { margin-top: 12px; }
+.input-panel .input-error { color: #a54432; background: #fbefe9; border-radius: 7px; padding: 12px; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }

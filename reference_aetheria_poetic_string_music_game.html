@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>emostudio - Poetic Emotion Archive with Strings</title>
+    <!-- Tailwind CSS for UI Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000000;
+            font-family: 'Inter', sans-serif;
+            color: #e0f7fc;
+        }
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        /* Custom Glassmorphism Styling */
+        .glass-panel {
+            background: rgba(4, 15, 28, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 229, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 180, 216, 0.15);
+        }
+        .glass-button {
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-button:hover, .glass-button:focus {
+            background: rgba(0, 229, 255, 0.22);
+            border-color: rgba(0, 255, 234, 0.8);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+            transform: translateY(-1px);
+        }
+        .glass-button:active {
+            transform: translateY(1px);
+        }
+        /* Judgement Text Pop Animation */
+        @keyframes floatFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+            50% { opacity: 1; transform: translate(-50%, -80%) scale(1.15); }
+            100% { opacity: 0; transform: translate(-50%, -120%) scale(1.0); }
+        }
+        .animate-judgement {
+            animation: floatFade 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+        /* Glowing light beam effect */
+        .cyan-glow-text {
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.7), 0 0 20px rgba(0, 150, 255, 0.4);
+        }
+        /* Custom Scrollbar for track selector */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 229, 255, 0.4);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen overflow-hidden select-none">
+
+    <!-- Main Canvas for 3D Strings, Beams, Particles, & Gameplay -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Overlay UI Layer -->
+    <div class="relative z-10 flex flex-col justify-between h-full pointer-events-none p-4 md:p-6">
+        
+        <!-- Top Navigation Header -->
+        <header class="flex justify-between items-start w-full">
+            <div class="pointer-events-auto flex flex-col">
+                <h1 class="text-2xl md:text-3xl font-bold font-cinzel tracking-wider text-cyan-200 cyan-glow-text flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    ÆTHERIA
+                </h1>
+                <p class="text-xs text-cyan-300/70 tracking-widest uppercase font-light">Poetic String Resonance</p>
+            </div>
+
+            <!-- Score / Combo HUD -->
+            <div id="hudPanel" class="pointer-events-auto glass-panel px-5 py-2.5 rounded-2xl flex items-center gap-6 hidden">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase tracking-widest text-cyan-300/60 font-semibold">Resonance Score</div>
+                    <div id="scoreDisplay" class="text-xl md:text-2xl font-mono font-bold text-cyan-100">000000</div>
+                </div>
+                <div class="h-8 w-px bg-cyan-500/20"></div>
+                <div class="text-left">
+                    <div class="text-[10px] uppercase tracking-widest text-cyan-300/60 font-semibold">Combo</div>
+                    <div id="comboDisplay" class="text-xl md:text-2xl font-mono font-bold text-cyan-400">0x</div>
+                </div>
+            </div>
+
+            <!-- Controls & Audio Toggle -->
+            <div class="pointer-events-auto flex items-center gap-3">
+                <button id="audioToggleBtn" class="glass-button px-4 py-2 rounded-xl text-xs font-medium text-cyan-200 flex items-center gap-2">
+                    <svg id="audioIcon" class="w-4 h-4 fill-current text-cyan-400" viewBox="0 0 24 24">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                    <span id="audioStatusText">Sound On</span>
+                </button>
+                <button id="menuBtn" class="glass-button p-2 rounded-xl text-cyan-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Judgment Popups Container -->
+        <div id="judgmentContainer" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none text-center"></div>
+
+        <!-- Song Progress Bar (Visible in Song Mode) -->
+        <div id="progressContainer" class="w-full max-w-xl mx-auto mb-2 hidden">
+            <div class="flex justify-between text-xs text-cyan-300/70 mb-1 font-mono">
+                <span id="songTitleDisplay">Nocturne in Cyan</span>
+                <span id="timeDisplay">0:00 / 0:00</span>
+            </div>
+            <div class="w-full h-1.5 bg-cyan-950/60 rounded-full overflow-hidden border border-cyan-500/20">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 to-blue-400 w-0 transition-all duration-100 shadow-[0_0_8px_rgba(0,229,255,0.8)]"></div>
+            </div>
+        </div>
+
+        <!-- Touch / Keyboard Lane Indicators at Bottom -->
+        <footer id="keyIndicators" class="pointer-events-auto grid grid-cols-4 gap-3 max-w-lg mx-auto w-full mb-2">
+            <div class="lane-trigger glass-panel py-3 rounded-xl text-center cursor-pointer transition active:scale-95 border-cyan-500/30 hover:border-cyan-400" data-lane="0">
+                <div class="text-lg font-bold text-cyan-200 font-mono">D</div>
+                <div class="text-[10px] text-cyan-400/60 uppercase tracking-widest font-semibold">String 1</div>
+            </div>
+            <div class="lane-trigger glass-panel py-3 rounded-xl text-center cursor-pointer transition active:scale-95 border-cyan-500/30 hover:border-cyan-400" data-lane="1">
+                <div class="text-lg font-bold text-cyan-200 font-mono">F</div>
+                <div class="text-[10px] text-cyan-400/60 uppercase tracking-widest font-semibold">String 2</div>
+            </div>
+            <div class="lane-trigger glass-panel py-3 rounded-xl text-center cursor-pointer transition active:scale-95 border-cyan-500/30 hover:border-cyan-400" data-lane="2">
+                <div class="text-lg font-bold text-cyan-200 font-mono">J</div>
+                <div class="text-[10px] text-cyan-400/60 uppercase tracking-widest font-semibold">String 3</div>
+            </div>
+            <div class="lane-trigger glass-panel py-3 rounded-xl text-center cursor-pointer transition active:scale-95 border-cyan-500/30 hover:border-cyan-400" data-lane="3">
+                <div class="text-lg font-bold text-cyan-200 font-mono">K</div>
+                <div class="text-[10px] text-cyan-400/60 uppercase tracking-widest font-semibold">String 4</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Start / Mode Selection Modal Dialog -->
+    <div id="modeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 md:p-8 text-center border border-cyan-500/30 relative overflow-hidden shadow-2xl">
+            <!-- Decorative light ray effect in modal background -->
+            <div class="absolute -top-24 -left-24 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <h2 class="text-3xl font-bold font-cinzel text-cyan-100 cyan-glow-text mb-2">ÆTHERIA</h2>
+            <p class="text-xs text-cyan-300/80 mb-6 leading-relaxed">
+                Step into a light-filled void. Pluck the floating 4-string harp, align with the cyan light rays, and resonate with the cosmic harmonics.
+            </p>
+
+            <div class="space-y-3 mb-6 text-left">
+                <label class="text-[11px] font-semibold uppercase tracking-wider text-cyan-300/60 block px-1">Select Experience</label>
+                
+                <button class="track-select-btn w-full glass-panel p-4 rounded-2xl flex items-center justify-between hover:border-cyan-400 transition group text-left" data-mode="song" data-song="0">
+                    <div>
+                        <div class="text-sm font-semibold text-cyan-100 group-hover:text-cyan-300 transition">Nocturne in Cyan</div>
+                        <div class="text-xs text-cyan-400/60">Tranquil • 90 BPM • Pentatonic Flow</div>
+                    </div>
+                    <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">Play</span>
+                </button>
+
+                <button class="track-select-btn w-full glass-panel p-4 rounded-2xl flex items-center justify-between hover:border-cyan-400 transition group text-left" data-mode="song" data-song="1">
+                    <div>
+                        <div class="text-sm font-semibold text-cyan-100 group-hover:text-cyan-300 transition">Aether Drift</div>
+                        <div class="text-xs text-cyan-400/60">Rhythmic • 112 BPM • Harmonic Beams</div>
+                    </div>
+                    <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">Play</span>
+                </button>
+
+                <button class="track-select-btn w-full glass-panel p-4 rounded-2xl flex items-center justify-between hover:border-cyan-400 transition group text-left" data-mode="song" data-song="2">
+                    <div>
+                        <div class="text-sm font-semibold text-cyan-100 group-hover:text-cyan-300 transition">Stardust Cascades</div>
+                        <div class="text-xs text-cyan-400/60">Virtuoso • 128 BPM • Fast Light Waves</div>
+                    </div>
+                    <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">Play</span>
+                </button>
+
+                <button class="track-select-btn w-full glass-panel p-4 rounded-2xl flex items-center justify-between hover:border-cyan-400 transition group text-left" data-mode="free">
+                    <div>
+                        <div class="text-sm font-semibold text-cyan-100 group-hover:text-cyan-300 transition">Free Play / Improvise</div>
+                        <div class="text-xs text-cyan-400/60">Endless Soundscape • Strum & Tap Freedom</div>
+                    </div>
+                    <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">Explore</span>
+                </button>
+            </div>
+
+            <!-- Controls Guidance -->
+            <div class="pt-4 border-t border-cyan-500/20 text-xs text-cyan-300/70 flex justify-around">
+                <span>Keyboard: <strong class="text-cyan-200">D F J K</strong></span>
+                <span>Touch / Mouse: <strong class="text-cyan-200">Tap / Strum</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Results Modal -->
+    <div id="resultsModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden">
+        <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center border border-cyan-500/40">
+            <h3 class="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-1">Performance Complete</h3>
+            <h2 id="resultSongTitle" class="text-2xl font-bold font-cinzel text-cyan-100 mb-4 cyan-glow-text">Nocturne in Cyan</h2>
+
+            <div class="my-6 space-y-3 font-mono">
+                <div class="flex justify-between text-sm py-1 border-b border-cyan-500/20">
+                    <span class="text-cyan-300/60">Final Score</span>
+                    <span id="finalScore" class="text-cyan-100 font-bold text-lg">0000</span>
+                </div>
+                <div class="flex justify-between text-sm py-1 border-b border-cyan-500/20">
+                    <span class="text-cyan-300/60">Max Combo</span>
+                    <span id="finalCombo" class="text-cyan-400 font-bold">0x</span>
+                </div>
+                <div class="flex justify-between text-xs py-1 text-cyan-300/70">
+                    <span>Pure Hits</span>
+                    <span id="countPure" class="text-cyan-300">0</span>
+                </div>
+                <div class="flex justify-between text-xs py-1 text-cyan-300/70">
+                    <span>Echo Hits</span>
+                    <span id="countEcho" class="text-blue-300">0</span>
+                </div>
+                <div class="flex justify-between text-xs py-1 text-cyan-300/70">
+                    <span>Drift Hits</span>
+                    <span id="countDrift" class="text-indigo-300">0</span>
+                </div>
+            </div>
+
+            <button id="restartBtn" class="glass-button w-full py-3 rounded-xl font-semibold text-cyan-100 text-sm tracking-wider uppercase">
+                Replay & Resonate
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * AETHERIA - Interactive Web Audio & Canvas 3D Rhythm Engine
+         */
+
+        // --- AUDIO SYNTHESIZER ENGINE (Web Audio API) ---
+        class AudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.delayNode = null;
+                this.feedbackNode = null;
+                this.isMuted = false;
+
+                // Mood Palette Frequencies (D Minor Pentatonic / Lydian Aether Scale)
+                // Strings 0..3 map to base pitch registers
+                this.scalePitches = [
+                    [146.83, 220.00, 293.66, 369.99, 440.00], // String 0 (D3, A3, D4, F#4, A4)
+                    [220.00, 293.66, 369.99, 440.00, 554.37], // String 1 (A3, D4, F#4, A4, C#5)
+                    [293.66, 369.99, 440.00, 554.37, 659.25], // String 2 (D4, F#4, A4, C#5, E5)
+                    [369.99, 440.00, 554.37, 659.25, 880.00]  // String 3 (F#4, A4, C#5, E5, A5)
+                ];
+            }
+
+            init() {
+                if (this.ctx) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioCtx();
+
+                // Master Volume
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.setValueAtTime(0.35, this.ctx.currentTime);
+
+                // Ambient Stereo Delay / Reverb Effect Loop
+                this.delayNode = this.ctx.createDelay();
+                this.delayNode.delayTime.setValueAtTime(0.32, this.ctx.currentTime);
+
+                this.feedbackNode = this.ctx.createGain();
+                this.feedbackNode.gain.setValueAtTime(0.38, this.ctx.currentTime);
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(2200, this.ctx.currentTime);
+
+                // Wire spatial reverb path
+                this.delayNode.connect(this.feedbackNode);
+                this.feedbackNode.connect(filter);
+                filter.connect(this.delayNode);
+                this.delayNode.connect(this.masterGain);
+
+                this.masterGain.connect(this.ctx.destination);
+            }
+
+            playNote(laneIndex, pitchIndex = 2, velocity = 1.0) {
+                if (this.isMuted) return;
+                if (!this.ctx) this.init();
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+
+                const now = this.ctx.currentTime;
+
+                // Calculate frequency
+                const laneScale = this.scalePitches[laneIndex % 4];
+                const freq = laneScale[pitchIndex % laneScale.length];
+
+                // Dual Oscillator Setup (Sine + Harmonic Triangle for ethereal harp timbre)
+                const osc1 = this.ctx.createOscillator();
+                const osc2 = this.ctx.createOscillator();
+                const noteGain = this.ctx.createGain();
+                const panner = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+
+                // Stereo Panning per String (-0.6 to +0.6)
+                if (panner) {
+                    const panVal = ((laneIndex / 3) * 1.2) - 0.6;
+                    panner.pan.setValueAtTime(panVal, now);
+                }
+
+                osc1.type = 'sine';
+                osc2.type = 'triangle';
+
+                osc1.frequency.setValueAtTime(freq, now);
+                osc2.frequency.setValueAtTime(freq * 2.005, now); // subtle shimmer harmonic
+
+                // Envelope: Plucked Acoustic Decay
+                const attack = 0.008;
+                const release = 1.4 + velocity * 0.6;
+
+                noteGain.gain.setValueAtTime(0.0001, now);
+                noteGain.gain.exponentialRampToValueAtTime(0.4 * velocity, now + attack);
+                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + release);
+
+                // Routing
+                if (panner) {
+                    osc1.connect(noteGain);
+                    osc2.connect(noteGain);
+                    noteGain.connect(panner);
+                    panner.connect(this.masterGain);
+                    panner.connect(this.delayNode);
+                } else {
+                    osc1.connect(noteGain);
+                    osc2.connect(noteGain);
+                    noteGain.connect(this.masterGain);
+                    noteGain.connect(this.delayNode);
+                }
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + release + 0.1);
+                osc2.stop(now + release + 0.1);
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : 0.35, this.ctx.currentTime);
+                }
+                return this.isMuted;
+            }
+        }
+
+        // --- SONG SEQUENCER TRACKS ---
+        const SONG_CATALOG = [
+            {
+                title: "Nocturne in Cyan",
+                bpm: 90,
+                notes: generateSongPattern(90, 48, 0.35)
+            },
+            {
+                title: "Aether Drift",
+                bpm: 112,
+                notes: generateSongPattern(112, 64, 0.45)
+            },
+            {
+                title: "Stardust Cascades",
+                bpm: 128,
+                notes: generateSongPattern(128, 80, 0.6)
+            }
+        ];
+
+        // Procedural rhythm pattern generator for musical tracks
+        function generateSongPattern(bpm, totalBeats, density) {
+            const beatDuration = 60 / bpm;
+            const pattern = [];
+            let time = 2.0; // 2 seconds lead-in
+
+            for (let b = 0; b < totalBeats; b++) {
+                // Determine chord / string pattern
+                if (Math.random() < density) {
+                    const lane = Math.floor(Math.random() * 4);
+                    const pitchIdx = Math.floor(Math.random() * 5);
+                    pattern.push({ time: time, lane: lane, pitch: pitchIdx, hit: false });
+                }
+
+                // Syncopated off-beat notes for rhythmic texture
+                if (Math.random() < density * 0.5) {
+                    const lane = (Math.floor(Math.random() * 3) + 1) % 4;
+                    const pitchIdx = Math.floor(Math.random() * 5);
+                    pattern.push({ time: time + beatDuration * 0.5, lane: lane, pitch: pitchIdx, hit: false });
+                }
+
+                time += beatDuration;
+            }
+
+            return pattern.sort((a, b) => a.time - b.time);
+        }
+
+
+        // --- MAIN RENDERER & VISUAL ENGINE ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = 0;
+        let height = 0;
+        let dpr = window.devicePixelRatio || 1;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Game State Variables
+        const audioEngine = new AudioEngine();
+        let gameMode = 'free'; // 'free' or 'song'
+        let currentSongIndex = 0;
+        let songTime = 0;
+        let isPlaying = false;
+        let lastFrameTime = performance.now();
+
+        // Gameplay Statistics
+        let score = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let pureHits = 0;
+        let echoHits = 0;
+        let driftHits = 0;
+
+        // String Physics & Perspective Variables
+        const NUM_STRINGS = 4;
+        const stringVibrations = [0, 0, 0, 0]; // Amplitude of transverse string wave
+        const stringPhases = [0, 0, 0, 0];
+
+        // Particle System Pools
+        const ambientParticles = [];
+        const beamLightRays = [];
+        const sparkParticles = [];
+        const activeNotes = [];
+
+        // Initialize Ambient Background Micro-Particle Cloud (Inspired by Image)
+        const AMBIENT_PARTICLE_COUNT = 220;
+        for (let i = 0; i < AMBIENT_PARTICLE_COUNT; i++) {
+            ambientParticles.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                z: Math.random() * 0.8 + 0.2, // Perspective depth factor
+                radius: Math.random() * 1.8 + 0.4,
+                alpha: Math.random() * 0.7 + 0.2,
+                speedY: -(Math.random() * 0.4 + 0.1),
+                speedX: (Math.random() - 0.5) * 0.2,
+                pulse: Math.random() * Math.PI * 2
+            });
+        }
+
+        // Initialize Vertical Cyan Light Beam Streaks (Matching Uploaded Artwork)
+        const LIGHT_RAY_COUNT = 45;
+        for (let i = 0; i < LIGHT_RAY_COUNT; i++) {
+            beamLightRays.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                length: Math.random() * 250 + 100,
+                width: Math.random() * 2 + 0.5,
+                alpha: Math.random() * 0.5 + 0.15,
+                speed: Math.random() * 0.6 + 0.2
+            });
+        }
+
+        // --- 3D PERSPECTIVE PATH CALCULATOR FOR 4 FLOATING WAVE STRINGS ---
+        function getLanePoint(laneIndex, progress, timeSec) {
+            // progress: 0.0 (top vanishing origin) to 1.0 (bottom near camera)
+            const topY = height * 0.12;
+            const bottomY = height * 0.86;
+            const currentY = topY + progress * (bottomY - topY);
+
+            // Perspective Spread (S-curve fan layout)
+            const topSpread = width * 0.18;
+            const bottomSpread = width * 0.68;
+            const spread = topSpread + progress * (bottomSpread - topSpread);
+
+            const centerOffset = (laneIndex - 1.5) * (spread / 3);
+            const centerX = width * 0.5;
+
+            // Poetic Dynamic Wave Motion (Undulating S-Curve swaying gracefully in 3D)
+            const waveSway = Math.sin(progress * Math.PI * 1.8 + timeSec * 0.8 + laneIndex * 0.5) * (18 * progress);
+
+            // Transverse String Vibration when struck
+            const vibration = Math.sin(progress * Math.PI * 10 + stringPhases[laneIndex]) * stringVibrations[laneIndex] * (25 * (1 - progress * 0.3));
+
+            const currentX = centerX + centerOffset + waveSway + vibration;
+
+            // Z perspective scaling factor
+            const scale = 0.35 + progress * 0.65;
+
+            return { x: currentX, y: currentY, scale: scale };
+        }
+
+        // --- SPAWN PARTICLES & LIGHT EFFECTS ---
+        function triggerHitParticles(x, y) {
+            // Burst of cyan micro-sparks
+            for (let i = 0; i < 35; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 1.5;
+                sparkParticles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.0,
+                    radius: Math.random() * 2.5 + 0.8,
+                    alpha: 1.0,
+                    color: Math.random() > 0.3 ? '#00f0ff' : '#ffffff',
+                    decay: Math.random() * 0.03 + 0.015
+                });
+            }
+
+            // Spawn vertical light beam eruption
+            beamLightRays.push({
+                x: x + (Math.random() - 0.5) * 20,
+                y: y,
+                length: Math.random() * 350 + 200,
+                width: Math.random() * 4 + 2,
+                alpha: 0.9,
+                speed: Math.random() * 2 + 1.5
+            });
+        }
+
+        // Display Judgement Banner ("PURE", "ECHO", "DRIFT")
+        function showJudgement(text, colorClass) {
+            const container = document.getElementById('judgmentContainer');
+            const el = document.createElement('div');
+            el.className = `text-2xl md:text-4xl font-bold font-cinzel tracking-widest ${colorClass} animate-judgement pointer-events-none drop-shadow-[0_0_12px_rgba(0,229,255,0.8)]`;
+            el.innerText = text;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 650);
+        }
+
+        // --- NOTE & HARMONIC COLLISION MECHANICS ---
+        function triggerLaneAction(laneIndex) {
+            audioEngine.init();
+
+            // Pluck string animation
+            stringVibrations[laneIndex] = 1.0;
+
+            const targetProgress = 0.85; // Target judgment line position
+            const hitWindow = 0.12; // Normalized window tolerance
+
+            if (gameMode === 'song') {
+                let hitFound = false;
+
+                for (let i = 0; i < activeNotes.length; i++) {
+                    const note = activeNotes[i];
+                    if (note.lane === laneIndex && !note.hit) {
+                        const delta = Math.abs(note.progress - targetProgress);
+
+                        if (delta <= hitWindow) {
+                            note.hit = true;
+                            hitFound = true;
+
+                            // Play corresponding tuned pitch
+                            audioEngine.playNote(laneIndex, note.pitch, 1.0);
+
+                            // Calculate score judgment
+                            if (delta < 0.035) {
+                                score += 300 + combo * 10;
+                                combo++;
+                                pureHits++;
+                                showJudgement("PURE", "text-cyan-200");
+                            } else if (delta < 0.075) {
+                                score += 150 + combo * 5;
+                                combo++;
+                                echoHits++;
+                                showJudgement("ECHO", "text-blue-300");
+                            } else {
+                                score += 50;
+                                combo++;
+                                driftHits++;
+                                showJudgement("DRIFT", "text-indigo-300");
+                            }
+
+                            if (combo > maxCombo) maxCombo = combo;
+
+                            const pt = getLanePoint(laneIndex, targetProgress, songTime);
+                            triggerHitParticles(pt.x, pt.y);
+                            break;
+                        }
+                    }
+                }
+
+                if (!hitFound) {
+                    // Strum string manually if no target note
+                    audioEngine.playNote(laneIndex, Math.floor(Math.random() * 5), 0.6);
+                    const pt = getLanePoint(laneIndex, targetProgress, songTime);
+                    triggerHitParticles(pt.x, pt.y);
+                }
+
+                updateHUD();
+            } else {
+                // Free Play mode
+                const randomPitch = Math.floor(Math.random() * 5);
+                audioEngine.playNote(laneIndex, randomPitch, 0.9);
+                const pt = getLanePoint(laneIndex, targetProgress, songTime);
+                triggerHitParticles(pt.x, pt.y);
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('scoreDisplay').innerText = score.toString().padStart(6, '0');
+            document.getElementById('comboDisplay').innerText = combo + 'x';
+        }
+
+        // --- RENDER & GAME LOOP ---
+        function render(timestamp) {
+            const dt = Math.min((timestamp - lastFrameTime) / 1000, 0.1);
+            lastFrameTime = timestamp;
+
+            if (isPlaying && gameMode === 'song') {
+                songTime += dt;
+                updateSongProgress();
+            } else {
+                songTime += dt * 0.5;
+            }
+
+            // Update string vibration decay
+            for (let i = 0; i < NUM_STRINGS; i++) {
+                stringVibrations[i] *= 0.91;
+                stringPhases[i] += dt * 35;
+            }
+
+            // Clear Void Canvas Background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, width, height);
+
+            // Enable Additive Blending for Glowing Particle Light Streaks
+            ctx.globalCompositeOperation = 'lighter';
+
+            // 1. DRAW VERTICAL LIGHT BEAM STREAKS (Inspired by reference art)
+            ctx.lineWidth = 1;
+            for (let i = 0; i < beamLightRays.length; i++) {
+                const ray = beamLightRays[i];
+                ray.y -= ray.speed * 60 * dt;
+                if (ray.y + ray.length < 0) {
+                    ray.y = height + ray.length;
+                    ray.x = Math.random() * width;
+                }
+
+                const gradient = ctx.createLinearGradient(ray.x, ray.y, ray.x, ray.y - ray.length);
+                gradient.addColorStop(0, 'rgba(0, 229, 255, 0)');
+                gradient.addColorStop(0.5, `rgba(0, 180, 255, ${ray.alpha * 0.7})`);
+                gradient.addColorStop(1, 'rgba(0, 255, 234, 0)');
+
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = ray.width;
+                ctx.beginPath();
+                ctx.moveTo(ray.x, ray.y);
+                ctx.lineTo(ray.x, ray.y - ray.length);
+                ctx.stroke();
+            }
+
+            // 2. DRAW AMBIENT SHIMMERING PARTICLE CLOUD
+            for (let i = 0; i < ambientParticles.length; i++) {
+                const p = ambientParticles[i];
+                p.y += p.speedY * 60 * dt;
+                p.x += p.speedX * 60 * dt;
+                p.pulse += dt * 2;
+
+                if (p.y < 0) p.y = height;
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+
+                const currentAlpha = (Math.sin(p.pulse) * 0.3 + 0.5) * p.alpha;
+
+                ctx.fillStyle = `rgba(0, 229, 255, ${currentAlpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius * p.z, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 3. DRAW 4 UNDULATING PERSPECTIVE STRINGS & PARTICLE FILAMENTS
+            const targetProgress = 0.85;
+
+            for (let lane = 0; lane < NUM_STRINGS; lane++) {
+                const STEPS = 60;
+                ctx.beginPath();
+
+                let firstPt = getLanePoint(lane, 0, songTime);
+                ctx.moveTo(firstPt.x, firstPt.y);
+
+                // Draw String Filament Curves
+                for (let s = 1; s <= STEPS; s++) {
+                    const prog = s / STEPS;
+                    const pt = getLanePoint(lane, prog, songTime);
+                    ctx.lineTo(pt.x, pt.y);
+                }
+
+                // Core String Glow
+                ctx.strokeStyle = stringVibrations[lane] > 0.1 ? 'rgba(0, 255, 240, 0.95)' : 'rgba(0, 190, 255, 0.5)';
+                ctx.lineWidth = (stringVibrations[lane] * 3) + 1.8;
+                ctx.shadowColor = '#00e5ff';
+                ctx.shadowBlur = 12;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                // Micro-particle nodes along the string for tactile depth
+                for (let s = 0; s <= STEPS; s += 3) {
+                    const prog = s / STEPS;
+                    const pt = getLanePoint(lane, prog, songTime);
+                    ctx.fillStyle = `rgba(180, 245, 255, ${0.4 + Math.sin(prog * 10 + songTime * 3) * 0.3})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, (1.2 + prog * 1.5) * pt.scale, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 4. DRAW HORIZONTAL RESONANCE / JUDGMENT TARGET LINE
+            ctx.beginPath();
+            const pL0 = getLanePoint(0, targetProgress, songTime);
+            const pL3 = getLanePoint(3, targetProgress, songTime);
+
+            const targetGrad = ctx.createLinearGradient(pL0.x - 40, pL0.y, pL3.x + 40, pL3.y);
+            targetGrad.addColorStop(0, 'rgba(0, 229, 255, 0)');
+            targetGrad.addColorStop(0.15, 'rgba(0, 255, 234, 0.8)');
+            targetGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.95)');
+            targetGrad.addColorStop(0.85, 'rgba(0, 255, 234, 0.8)');
+            targetGrad.addColorStop(1, 'rgba(0, 229, 255, 0)');
+
+            ctx.strokeStyle = targetGrad;
+            ctx.lineWidth = 3;
+            ctx.shadowColor = '#00f0ff';
+            ctx.shadowBlur = 15;
+            ctx.moveTo(pL0.x - 60, pL0.y);
+            ctx.lineTo(pL3.x + 60, pL3.y);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Target Lane Target Rings
+            for (let lane = 0; lane < NUM_STRINGS; lane++) {
+                const pt = getLanePoint(lane, targetProgress, songTime);
+                ctx.strokeStyle = 'rgba(0, 255, 234, 0.6)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 16 * pt.scale, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 4 * pt.scale, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 5. UPDATE & DRAW FALLING NOTES WITH VERTICAL LIGHT BEAMS
+            if (gameMode === 'song' && isPlaying) {
+                const song = SONG_CATALOG[currentSongIndex];
+                const noteSpeed = 0.45; // Speed multiplier for falling notes
+
+                for (let i = 0; i < song.notes.length; i++) {
+                    const note = song.notes[i];
+                    const timeDiff = note.time - songTime;
+                    // Map time diff to progress (targetProgress is reached when timeDiff == 0)
+                    note.progress = targetProgress - (timeDiff * noteSpeed);
+
+                    if (note.progress > 0 && note.progress < 1.05 && !note.hit) {
+                        const pt = getLanePoint(note.lane, note.progress, songTime);
+
+                        // Draw Vertical Beam Trail for falling notes (Matching uploaded style)
+                        const beamLength = 90 * pt.scale;
+                        const beamGrad = ctx.createLinearGradient(pt.x, pt.y, pt.x, pt.y - beamLength);
+                        beamGrad.addColorStop(0, 'rgba(0, 255, 234, 0.9)');
+                        beamGrad.addColorStop(0.5, 'rgba(0, 150, 255, 0.4)');
+                        beamGrad.addColorStop(1, 'rgba(0, 229, 255, 0)');
+
+                        ctx.strokeStyle = beamGrad;
+                        ctx.lineWidth = 4 * pt.scale;
+                        ctx.beginPath();
+                        ctx.moveTo(pt.x, pt.y);
+                        ctx.lineTo(pt.x, pt.y - beamLength);
+                        ctx.stroke();
+
+                        // Glowing Note Orb Core
+                        ctx.fillStyle = '#ffffff';
+                        ctx.shadowColor = '#00f0ff';
+                        ctx.shadowBlur = 18;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 8 * pt.scale, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+
+                        // Outer Cyan Pulse Ring
+                        ctx.strokeStyle = 'rgba(0, 229, 255, 0.8)';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 14 * pt.scale, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+
+                    // Missed note check
+                    if (note.progress >= 0.98 && !note.hit && !note.missed) {
+                        note.missed = true;
+                        combo = 0;
+                        updateHUD();
+                        showJudgement("MISS", "text-red-400/80");
+                    }
+                }
+            }
+
+            // 6. DRAW SPARK EXPLOSION PARTICLES
+            for (let i = sparkParticles.length - 1; i >= 0; i--) {
+                const sp = sparkParticles[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.alpha -= sp.decay;
+
+                if (sp.alpha <= 0) {
+                    sparkParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.fillStyle = sp.color;
+                ctx.globalAlpha = sp.alpha;
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1.0;
+            }
+
+            ctx.globalCompositeOperation = 'source-over';
+
+            requestAnimationFrame(render);
+        }
+
+        // --- GAMEPLAY CONTROL & SONG SEQUENCING ---
+        function startExperience(mode, songIdx = 0) {
+            gameMode = mode;
+            currentSongIndex = songIdx;
+            score = 0;
+            combo = 0;
+            maxCombo = 0;
+            pureHits = 0;
+            echoHits = 0;
+            driftHits = 0;
+            songTime = 0;
+            isPlaying = true;
+
+            audioEngine.init();
+            updateHUD();
+
+            const modal = document.getElementById('modeModal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+
+            if (mode === 'song') {
+                document.getElementById('hudPanel').classList.remove('hidden');
+                document.getElementById('progressContainer').classList.remove('hidden');
+                document.getElementById('songTitleDisplay').innerText = SONG_CATALOG[songIdx].title;
+
+                // Reset note flags
+                SONG_CATALOG[songIdx].notes.forEach(n => {
+                    n.hit = false;
+                    n.missed = false;
+                });
+            } else {
+                document.getElementById('hudPanel').classList.add('hidden');
+                document.getElementById('progressContainer').classList.add('hidden');
+            }
+        }
+
+        function updateSongProgress() {
+            const song = SONG_CATALOG[currentSongIndex];
+            const totalTime = song.notes[song.notes.length - 1].time + 3.0;
+            const progress = Math.min(songTime / totalTime, 1.0);
+
+            document.getElementById('progressBar').style.width = (progress * 100) + '%';
+
+            const curMin = Math.floor(songTime / 60);
+            const curSec = Math.floor(songTime % 60).toString().padStart(2, '0');
+            const totMin = Math.floor(totalTime / 60);
+            const totSec = Math.floor(totalTime % 60).toString().padStart(2, '0');
+            document.getElementById('timeDisplay').innerText = `${curMin}:${curSec} / ${totMin}:${totSec}`;
+
+            // Check song completion
+            if (songTime >= totalTime && isPlaying) {
+                isPlaying = false;
+                showResultsScreen();
+            }
+        }
+
+        function showResultsScreen() {
+            document.getElementById('resultSongTitle').innerText = SONG_CATALOG[currentSongIndex].title;
+            document.getElementById('finalScore').innerText = score.toString().padStart(6, '0');
+            document.getElementById('finalCombo').innerText = maxCombo + 'x';
+            document.getElementById('countPure').innerText = pureHits;
+            document.getElementById('countEcho').innerText = echoHits;
+            document.getElementById('countDrift').innerText = driftHits;
+
+            document.getElementById('resultsModal').classList.remove('hidden');
+        }
+
+        // --- INPUT EVENT LISTENERS ---
+        // Keyboard Controls (D, F, J, K or 1, 2, 3, 4)
+        const KEY_MAP = {
+            'd': 0, 'D': 0, '1': 0,
+            'f': 1, 'F': 1, '2': 1,
+            'j': 2, 'J': 2, '3': 2,
+            'k': 3, 'K': 3, '4': 3
+        };
+
+        window.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+            if (KEY_MAP.hasOwnProperty(e.key)) {
+                const lane = KEY_MAP[e.key];
+                triggerLaneAction(lane);
+                highlightLaneButton(lane);
+            }
+        });
+
+        // Touch & Mouse Strumming / Tapping
+        function handlePointerTrigger(clientX, clientY) {
+            // Find closest lane based on X position relative to bottom perspective spread
+            const targetProgress = 0.85;
+            let minDistance = Infinity;
+            let closestLane = 0;
+
+            for (let lane = 0; lane < NUM_STRINGS; lane++) {
+                const pt = getLanePoint(lane, targetProgress, songTime);
+                const dist = Math.abs(clientX - pt.x);
+                if (dist < minDistance) {
+                    minDistance = dist;
+                    closestLane = lane;
+                }
+            }
+
+            triggerLaneAction(closestLane);
+            highlightLaneButton(closestLane);
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            handlePointerTrigger(e.clientX, e.clientY);
+        });
+
+        // Interactive UI Button Binding
+        document.querySelectorAll('.lane-trigger').forEach(btn => {
+            btn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                const lane = parseInt(btn.getAttribute('data-lane'));
+                triggerLaneAction(lane);
+                highlightLaneButton(lane);
+            });
+        });
+
+        function highlightLaneButton(lane) {
+            const btn = document.querySelectorAll('.lane-trigger')[lane];
+            if (btn) {
+                btn.classList.add('border-cyan-300', 'bg-cyan-500/30', 'scale-95');
+                setTimeout(() => {
+                    btn.classList.remove('border-cyan-300', 'bg-cyan-500/30', 'scale-95');
+                }, 120);
+            }
+        }
+
+        // Modal Selection Listeners
+        document.querySelectorAll('.track-select-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mode = btn.getAttribute('data-mode');
+                const songIdx = parseInt(btn.getAttribute('data-song') || '0');
+                startExperience(mode, songIdx);
+            });
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            document.getElementById('resultsModal').classList.add('hidden');
+            startExperience(gameMode, currentSongIndex);
+        });
+
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            const modal = document.getElementById('modeModal');
+            modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            isPlaying = false;
+        });
+
+        document.getElementById('audioToggleBtn').addEventListener('click', () => {
+            const isMuted = audioEngine.toggleMute();
+            document.getElementById('audioStatusText').innerText = isMuted ? 'Sound Off' : 'Sound On';
+        });
+
+        // Initialize Animation Loop
+        requestAnimationFrame(render);
+
+    </script>
+</body>
+</html>

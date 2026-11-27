@@ -1,0 +1,92 @@
+.guide-panel { align-self: start; }
+.guide-panel .panel-heading h2 { font-size: 18px; color: #38382f; }
+.guide-panel .guide-toolbar { flex-wrap: wrap; gap: 10px; }
+.guide-panel .segmented button { font-size: 12px; padding: 9px 12px; color: #645f50; }
+.guide-panel .segmented button.selected { color: #493b20; font-weight: 700; }
+.guide-fullscreen-button { padding: 9px 12px; border: 1px solid #ccb98b; border-radius: 7px; background: #f8f2e3; color: #5c4825; font-size: 12px; font-weight: 650; }
+.guide-panel .now-note { display: grid; grid-template-columns: minmax(75px,1fr) minmax(125px,1.3fr) minmax(75px,.8fr); gap: 18px; margin: 22px; padding: 22px; border: 1px solid #d8c69d; border-radius: 14px; background: linear-gradient(115deg,#f6eedc,#fffdf6); }
+.guide-panel .now-note .small-eyebrow { font-size: 11px; font-weight: 750; color: #6b552f; letter-spacing: 1.2px; }
+.guide-panel .current-pitch { font-size: clamp(62px,6vw,90px); font-weight: 750; color: #34352d; letter-spacing: -3px; line-height: 1.1; }
+.guide-panel .current-pitch span { font-size: .48em; color: #655e4d; }
+.guide-panel .note-directions { gap: 12px; padding-left: 18px; border-color: #d8c69d; }
+.guide-panel .string-pill { font-size: 13px; font-weight: 750; letter-spacing: .7px; padding: 6px 9px; color: #423920 !important; background: #e9dfc6 !important; }
+.guide-panel .note-directions > div { flex-wrap: wrap; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.guide-panel .finger-number { font-size: 30px; font-weight: 750; min-width: 56px; height: 56px; border: 2px solid #b2914a; background: #fffdf5; color: #5f461f; border-radius: 12px; }
+.guide-panel .note-directions small { font-size: 12px; color: #686453; font-weight: 400; }
+.guide-panel .next-note { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding: 0 0 0 16px; border-left: 1px solid #d8c69d; }
+.guide-panel .next-note .small-eyebrow { position: static; font-size: 10px; }
+.guide-panel .next-note strong { font-size: 32px; font-weight: 700; color: #514c3d; }
+.guide-panel .next-note .icon { display: none; }
+#next-direction { font-size: 12px; line-height: 1.5; color: #686453; }
+.upcoming-guide { margin: 0 22px 22px; }
+.upcoming-heading { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; color: #67604e; }
+.upcoming-heading > span { font-size: 11px; letter-spacing: 1.2px; font-weight: 700; }
+.upcoming-heading small { font-size: 11px; }
+#upcoming-notes { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.upcoming-note { display: flex; flex-direction: column; gap: 7px; padding: 12px 9px; border: 1px solid #dfd9cb; border-radius: 10px; background: #faf8f0; }
+.upcoming-note.is-next { border-color: #b19350; background: #f3ead6; }
+.upcoming-order { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #766440; }
+.upcoming-note strong { font-size: 26px; font-weight: 750; color: #36372f; }
+.upcoming-string, .upcoming-finger { font-size: 12px; color: #5d594b; }
+.upcoming-finger { font-weight: 650; }
+.guide-panel .guide-reading-tip { font-size: 11px; color: #625d4e; line-height: 1.6; margin: 12px 0 0; }
+.guide-end { grid-column: 1 / -1; padding: 20px; border: 1px dashed #cabd9d; border-radius: 10px; font-size: 14px; color: #68604d; }
+.guide-panel .scene-legend { font-size: 10px; color: #665f4b; background: #f8f7f2ed; }
+.guide-panel .scene-legend > span:last-child { color: #536747; }
+.guide-panel .track-settings label { font-size: 11px; color: #625d4e; }
+.guide-panel .track-settings select { font-size: 12px; }
+.guide-panel.guide-focus { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; height: 100dvh; margin: 0; padding: 12px clamp(10px,4vw,65px) 125px; overflow: auto; border: 0; border-radius: 0; background: #f9f7ef; }
+.guide-focus .panel-heading { padding: 12px 0 18px; }
+.guide-focus .badge { font-size: 11px; }
+.guide-focus .guide-toolbar { margin: 0; }
+.guide-focus .now-note { margin: 24px 0; padding: 28px; grid-template-columns: 1fr 1.3fr .7fr; }
+.guide-focus .current-pitch { font-size: clamp(90px,13vw,170px); }
+.guide-focus .finger-number { font-size: 56px; min-width: 92px; height: 92px; }
+.guide-focus .note-directions > div { font-size: 22px; }
+.guide-focus .note-directions small { font-size: 16px; }
+.guide-focus .string-pill { font-size: 19px; }
+.guide-focus .next-note strong { font-size: 64px; }
+.guide-focus #next-direction { font-size: 16px; }
+.guide-focus .upcoming-guide { margin: 0 0 22px; }
+.guide-focus .upcoming-note { padding: 16px 20px; }
+.guide-focus .upcoming-note strong { font-size: 40px; }
+.guide-focus .upcoming-string, .guide-focus .upcoming-finger { font-size: 16px; }
+.guide-focus .guide-visual { margin: 0 0 22px; height: clamp(240px,32vh,360px); }
+.guide-focus #sheet-music { margin: 20px 0; max-height: none; }
+.guide-focus .track-settings { padding: 16px 0; background: transparent; }
+.guide-focus .transport { position: fixed; bottom: 0; left: 0; right: 0; width: auto; height: auto; min-height: 95px; padding: 16px clamp(12px,4vw,65px); background: #fffdf7f5; z-index: 2; }
+.guide-focus .transport .toggle-button { display: flex; }
+.guide-focus .tempo-control > span, .guide-focus .toggle-button small { font-size: 10px; color: #68614f; }
+.guide-focus .transport-time { font-size: 14px; }
+.guide-focus .tempo-control strong { font-size: 18px; }
+.guide-focus .progress-area > div { font-size: 12px; }
+.guide-focus .record-button { font-size: 12px; }
+@media (max-width: 1150px) and (min-width: 961px) {
+  .guide-panel:not(.guide-focus) .now-note { grid-template-columns: 1fr 1.4fr; padding: 17px; gap: 12px; }
+  .guide-panel:not(.guide-focus) .next-note { grid-column: 1 / -1; flex-direction: row; align-items: center; padding: 12px 0 0; border-left: 0; border-top: 1px solid #d8c69d; }
+}
+@media (max-width: 600px) {
+  .guide-panel .now-note, .guide-focus .now-note { margin: 18px 12px; padding: 16px; gap: 14px; grid-template-columns: 1fr 1.3fr; }
+  .guide-panel .current-pitch { font-size: 64px; }
+  .guide-panel .next-note { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; padding: 12px 0 0; border-left: 0; border-top: 1px solid #d8c69d; }
+  .guide-panel .next-note strong { font-size: 28px; }
+  .guide-panel .note-directions { padding-left: 12px; }
+  .guide-panel .guide-toolbar { margin: 0 12px; gap: 8px; }
+  .guide-panel .segmented button { font-size: 11px; padding: 9px 8px; }
+  .upcoming-guide { margin: 0 12px 18px; }
+  #upcoming-notes { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .upcoming-note:nth-child(n+4) { display: none; }
+  .upcoming-heading { flex-wrap: wrap; }
+  .guide-panel .scene-legend { font-size: 9px; flex-wrap: wrap; }
+  .guide-focus .current-pitch { font-size: 90px; }
+  .guide-focus .finger-number { font-size: 38px; min-width: 64px; height: 64px; }
+  .guide-focus .note-directions > div { font-size: 16px; }
+  .guide-focus .string-pill { font-size: 14px; }
+  .guide-focus .note-directions small, .guide-focus #next-direction { font-size: 13px; }
+  .guide-focus .upcoming-note { padding: 12px; }
+  .guide-focus .upcoming-note strong { font-size: 32px; }
+  .guide-focus .upcoming-string, .guide-focus .upcoming-finger { font-size: 13px; }
+  .guide-focus .badge { display: none; }
+  .guide-focus .transport { gap: 12px; }
+  .guide-panel.guide-focus { padding-bottom: 175px; }
+}

@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* The studio's glass composition follows the selected dark palette. */
+:root:has(.aetheria-app) { --aether-ink:var(--night-ink,#dffaff); --aether-muted:var(--night-muted,#89bdca); --aether-accent:var(--night-accent,#00e5ff); --aether-glass:color-mix(in srgb,var(--night-surface,#040f1c) 72%,transparent); --aether-border:color-mix(in srgb,var(--aether-accent) 22%,transparent); --gold:var(--aether-accent); --border:var(--aether-border); background:var(--night-background,#000409); color:var(--aether-ink); color-scheme:dark; }
+:root[data-theme="light"]:has(.aetheria-app) { --aether-ink:#423b32; --aether-muted:#786d5e; --aether-accent:#856c48; --aether-glass:rgba(250,247,240,.9); --aether-border:rgba(133,108,72,.24); --gold:#856c48; background:#f3eee4; color-scheme:light; }
+.aetheria-app { font-family:Inter,sans-serif; height:100dvh; overflow:hidden; color:var(--aether-ink); }
+.aetheria-app .workspace { margin:0; }
+.aetheria-app main { padding:0; max-width:none; }
+.aetheria-app :is(.studio-grid,.guide-panel) { display:block; margin:0; padding:0; border:0; background:transparent; }
+.aetheria-app .guide-panel > .panel-heading { display:none; }
+.aetheria-app .guide-panel .guide-visual { position:fixed; inset:0; width:100%; height:100dvh; margin:0; border:0; border-radius:0; z-index:0; }
+.aetheria-app .guide-visual canvas { width:100%; height:100%; }
+.aetheria-app .aetheria-heading { display:none; }
+.aetheria-app .scene-legend { display:none; }
+.aetheria-app .topbar { position:fixed; top:0; left:0; right:0; height:auto; min-height:92px; padding:22px 26px; z-index:5; border:0; background:transparent; gap:16px; }
+.aetheria-app .aetheria-brand { display:flex; flex-direction:column; gap:7px; }
+.aetheria-app .aetheria-brand strong { display:flex; align-items:center; gap:10px; font-family:Cinzel,Georgia,serif; font-size:29px; letter-spacing:2px; color:var(--aether-ink); text-shadow:0 0 12px color-mix(in srgb,var(--aether-accent) 47%,transparent),0 0 25px color-mix(in srgb,var(--aether-accent) 27%,transparent); }
+.aetheria-brand i { width:9px; height:9px; border-radius:50%; background:var(--aether-accent); box-shadow:0 0 12px var(--aether-accent); }
+.aetheria-brand > span { font-size:10px; color:var(--aether-muted); letter-spacing:2.5px; }
+.aetheria-app .topbar-actions { gap:10px; }
+.aetheria-app :is(.button,.theme-toggle,.guide-fullscreen-button,.stem-button,.tuning-button,.nav-item,.segmented button) { color:var(--aether-ink); background:color-mix(in srgb,var(--aether-accent) 8%,transparent); border:1px solid var(--aether-border); border-radius:11px; font-size:12px; }
+.aetheria-app :is(.button,.theme-toggle,.guide-fullscreen-button,.stem-button,.nav-item):hover { background:color-mix(in srgb,var(--aether-accent) 19%,transparent); border-color:var(--aether-accent); box-shadow:0 0 18px color-mix(in srgb,var(--aether-accent) 13%,transparent); }
+.aetheria-app :is(.panel,.session-strip,.track-settings,.dropzone,.tuning-card,.stem-card,.upcoming-note,.guide-end,dialog,.transport,.now-note,.aetheria-string) { background:var(--aether-glass); border:1px solid var(--aether-border); color:var(--aether-ink); backdrop-filter:blur(16px); box-shadow:0 8px 32px color-mix(in srgb,var(--aether-accent) 8%,transparent); }
+.aetheria-app .guide-panel .now-note { position:fixed; top:112px; left:26px; z-index:3; width:310px; display:grid; grid-template-columns:62px 1fr 62px; gap:12px; margin:0; padding:14px; border-radius:16px; }
+.aetheria-app .guide-panel .current-pitch { font-size:42px; letter-spacing:-1px; color:var(--aether-ink); }
+.aetheria-app .guide-panel .current-pitch span { color:var(--aether-muted); }
+.aetheria-app .guide-panel .now-note .small-eyebrow { font-size:8px; color:var(--aether-muted); }
+.aetheria-app .guide-panel .note-directions { padding-left:10px; gap:5px; border-color:var(--aether-border); }
+.aetheria-app .guide-panel .string-pill { font-size:9px; padding:3px 5px; background:color-mix(in srgb,var(--aether-accent) 8%,transparent)!important; color:var(--aether-ink)!important; }
+.aetheria-app .guide-panel .finger-number { min-width:28px; height:28px; font-size:18px; color:var(--aether-accent); background:transparent; border:1px solid var(--aether-border); border-radius:6px; }
+.aetheria-app .guide-panel .note-directions > div { font-size:10px; gap:7px; }
+.aetheria-app .guide-panel .note-directions small { font-size:8px; color:var(--aether-muted); }
+.aetheria-app .guide-panel .next-note { padding-left:10px; gap:5px; border-color:var(--aether-border); }
+.aetheria-app .guide-panel .next-note { grid-column:auto; border-top:0; border-left:1px solid var(--aether-border); flex-direction:column; align-items:flex-start; }
+.aetheria-app .guide-panel .next-note strong { font-size:22px; color:var(--aether-ink); }
+.aetheria-app #next-direction { font-size:8px; color:var(--aether-muted); }
+.aetheria-app .upcoming-guide { display:none; }
+.aetheria-app .center-finger-cue { position:fixed; top:108px; left:50%; transform:translateX(-50%); z-index:4; display:flex; flex-direction:column; align-items:center; gap:4px; width:84px; color:var(--aether-ink); opacity:.5; pointer-events:none; text-align:center; }
+.aetheria-app .center-finger-cue span { font-size:10px; letter-spacing:3px; }
+.aetheria-app .center-finger-cue strong { font-size:72px; font-weight:500; line-height:1; color:var(--aether-accent); }
+@media(max-width:700px) {
+  .aetheria-app .center-finger-cue { top:220px; }
+  .aetheria-app .center-finger-cue strong { font-size:60px; }
+}
+.aetheria-app .aetheria-strings { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--transport-clearance,158px) + 12px); width:min(512px,calc(100% - 32px)); gap:12px; }
+.aetheria-app .aetheria-string { min-width:0; padding:5px 6px; gap:2px; border-radius:9px; backdrop-filter:none; box-shadow:none; }
+.aetheria-app .aetheria-string strong { font-size:18px; line-height:1.2; }
+.aetheria-app .aetheria-string span { font-size:9px; }
+.aetheria-app .aetheria-string small { font-size:10px; }
+.aetheria-app .aetheria-string :is(span,small) { display:block; width:100%; min-width:0; height:1.4em; min-height:1.4em; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center; flex-shrink:0; }
+.aetheria-app .transport { position:fixed; left:50%; right:auto; transform:translateX(-50%); bottom:18px; width:min(1000px,calc(100% - 40px)); height:auto; min-height:140px; padding:12px 20px; z-index:6; border-radius:16px; gap:12px; flex-direction:column; align-items:stretch; flex-wrap:nowrap; }
+.aetheria-app .main-transport-row { display:flex; align-items:center; gap:16px; min-width:0; }
+.aetheria-app .instrumental-transport-row { display:flex; align-items:center; gap:16px; padding-top:10px; border-top:1px solid var(--aether-border); min-width:0; }
+.aetheria-app :is(.instrumental-play-button,.midi-play-button) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; flex-shrink:0; min-width:72px; height:43px; padding:5px 8px; border:1px solid var(--aether-border); border-radius:9px; font-size:9px; color:var(--aether-ink); background:color-mix(in srgb,var(--aether-accent) 8%,transparent); }
+.aetheria-app .midi-play-button { min-width:43px; }
+.aetheria-app :is(.instrumental-play-button,.midi-play-button) .icon { width:16px; height:16px; }
+.aetheria-app :is(.instrumental-play-button,.midi-play-button):is(:hover,.on) { border-color:var(--aether-accent); color:var(--aether-accent); }
+.aetheria-app .instrumental-progress-area { flex:1; min-width:0; display:grid; gap:5px; }
+.aetheria-app .instrumental-progress-area label { display:flex; justify-content:space-between; gap:8px; font-size:10px; color:var(--aether-ink); }
+.aetheria-app .instrumental-progress-area output { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.aetheria-app .instrumental-progress-area input[type="range"] { display:block; width:100%; height:16px; margin:0; background:transparent; }
+.aetheria-app .instrumental-progress-area input[type="range"]::-webkit-slider-runnable-track { height:3px; border-radius:4px; background:var(--aether-border); }
+.aetheria-app .instrumental-progress-area input[type="range"]::-webkit-slider-thumb { margin-top:-3px; }
+.aetheria-app .instrumental-progress-area small { color:var(--aether-muted); font-size:9px; line-height:1.4; }
+.aetheria-app .instrumental-progress-area input:disabled { opacity:.4; cursor:default; }
+.aetheria-app .play-button { background:var(--aether-accent); color:#00151c; box-shadow:0 0 20px color-mix(in srgb,var(--aether-accent) 20%,transparent); }
+.aetheria-app :is(.transport-time > span,.progress-area > div,.progress-area > div > span + span,.tempo-control > span,.tempo-control button,.toggle-button small) { color:var(--aether-muted); }
+.aetheria-app .transport strong { color:var(--aether-ink); }
+.aetheria-app #transport-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.aetheria-app .progress-area > div { gap:12px; }
+.aetheria-app #playing-status { flex-shrink:0; }
+.aetheria-app .session-strip > div:nth-child(2) { min-width:0; flex:1; }
+.aetheria-app #score-title { overflow-wrap:anywhere; }
+.aetheria-app :is(.icon-button,.toggle-button,.text-button) { color:var(--aether-ink); }
+.aetheria-app .toggle-button.on { color:var(--aether-accent); background:color-mix(in srgb,var(--aether-accent) 8%,transparent); }
+.aetheria-app .record-actions { border-color:var(--aether-border); }
+.aetheria-app .shell-dialog { padding:30px; border-radius:24px; max-height:calc(100dvh - 40px); overflow:auto; width:min(960px,calc(100% - 32px)); }
+.aetheria-app dialog::backdrop { background:#00070cb0; backdrop-filter:blur(7px); }
+.aetheria-app .experience-dialog { width:min(440px,calc(100% - 32px)); padding:32px; text-align:center; }
+.aetheria-app .experience-dialog h2 { font-family:Cinzel,Georgia,serif; font-size:32px; letter-spacing:2px; text-shadow:0 0 16px color-mix(in srgb,var(--aether-accent) 40%,transparent); margin:0 0 12px; }
+.aetheria-app .experience-intro { line-height:1.8; font-size:12px; margin:0 0 22px; }
+.aetheria-app .experience-dialog .small-eyebrow { display:block; text-align:left; margin:0 0 12px; }
+.aetheria-app .experience-dialog .nav-item { padding:17px 14px; margin-bottom:10px; color:var(--aether-ink); }
+.aetheria-app .nav-item.active { border-color:var(--aether-accent); background:color-mix(in srgb,var(--aether-accent) 7%,transparent); }
+.aetheria-app .sidebar-bottom { margin:16px 0; }
+.aetheria-app .tuning-card { display:none; }
+.aetheria-app #help { justify-content:center; padding:8px; }
+.aetheria-app .local-note { justify-content:center; margin:10px 0; font-size:10px; color:var(--aether-muted); }
+.aetheria-app #begin-practice { width:100%; height:44px; }
+.aetheria-app .experience-footnote { font-size:9px; margin:16px 0 0; }
+.aetheria-app :is(h1,h2,h3,.panel-heading h2,.session-strip h2,.dropzone strong,.take-info h3,.stem-card h3) { color:var(--aether-ink); }
+.aetheria-app :is(h1 em,.eyebrow,.section-number,.small-eyebrow,.take-index,dialog strong) { color:var(--aether-accent); }
+.aetheria-app :is(dialog p,dialog ol,.session-meta,.session-strip h2 span,.connection-status,.dropzone span,.dropzone small,.mixer-row,.mixer-row span,.mixer-row output,.input-panel > p,.input-footnote,.input-options,.audio-file-row small,.offset-label,.live-input span,.stem-card header span,.stem-time,.split-hint,.split-note,.split-status,.track-settings label,.setup-panel p,table,.library-hint,.empty-library p,.empty-library small,.take-info p,.pickup-cleanup p,.pickup-cleanup label) { color:var(--aether-muted); }
+.aetheria-app .studio-dialog > h2 { font-family:Cinzel,Georgia,serif; margin:12px 0 22px; font-size:25px; }
+.aetheria-app .session-strip { margin-bottom:12px; flex-wrap:wrap; padding:16px; border-radius:14px; gap:14px; }
+.aetheria-app #load-demo { margin-bottom:16px; }
+.aetheria-app .track-settings { margin:0 0 16px; padding:16px; border-radius:14px; }
+.aetheria-app .guide-toolbar { margin:0 0 20px; display:flex; flex-wrap:wrap; gap:10px; }
+.aetheria-app .segmented { background:transparent; border:0; display:flex; flex-wrap:wrap; gap:5px; padding:0; }
+.aetheria-app .segmented button { padding:9px 10px; }
+.aetheria-app .segmented button.selected { color:var(--aether-accent); border-color:var(--aether-accent); background:color-mix(in srgb,var(--aether-accent) 8%,transparent); }
+.aetheria-app .right-stack { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.aetheria-app .panel { border-radius:16px; overflow:hidden; }
+.aetheria-app :is(.input-footnote,.upload-circle,.badge,.session-icon,.file-icon) { color:var(--aether-accent); background:color-mix(in srgb,var(--aether-accent) 4%,transparent); border-color:var(--aether-border); }
+.aetheria-app :is(select,input[type="number"]) { background:var(--aether-glass); color:var(--aether-ink); border-color:var(--aether-border); }
+.aetheria-app .dropzone { margin:16px; }
+.aetheria-app .accompaniment-choice { display:grid; gap:8px; margin:0 16px 16px; font-size:12px; color:var(--aether-muted); }
+.aetheria-app .accompaniment-choice select { width:100%; min-width:0; padding:10px; border:1px solid var(--aether-border); border-radius:8px; }
+.aetheria-app #accompaniment-status { font-size:11px; line-height:1.5; }
+.aetheria-app #accompaniment-status:empty { display:none; }
+.aetheria-app .dialog-close { color:var(--aether-muted); z-index:2; }
+.aetheria-app .workspace-dialog .page-heading h1 { font-family:Cinzel,Georgia,serif; font-size:28px; }
+.aetheria-app :is(th,td,.pickup-cleanup) { border-color:var(--aether-border); }
+.aetheria-app th { background:color-mix(in srgb,var(--aether-accent) 4%,transparent); }
+.aetheria-app .tuning-button { color:var(--aether-ink); }
+.aetheria-app .toast { z-index:150; background:var(--aether-glass); color:var(--aether-ink); border:1px solid var(--aether-border); backdrop-filter:blur(16px); }
+.aetheria-app #sheet-music { position:fixed; top:230px; bottom:205px; left:26px; right:26px; overflow:auto; overscroll-behavior:contain; touch-action:pan-x pan-y; scrollbar-gutter:stable; scrollbar-color:var(--aether-accent) transparent; margin:0; padding:25px; border-radius:16px; background:var(--night-surface,#040f1c); color:var(--aether-ink); }
+.aetheria-app #sheet-score { min-width:720px; }
+.aetheria-app #sheet-music svg { background:transparent; color:inherit; border-radius:12px; }
+[data-theme="light"] .aetheria-app #sheet-music { background:#faf7f0; color:#423b32; }
+.aetheria-app .sheet-empty { color:var(--aether-muted); }
+.aetheria-fullscreen { width:100%; height:100dvh; background:var(--aether-glass); }
+.aetheria-app :focus-visible { outline-color:var(--aether-accent); }
+.aetheria-app.aetheria-app .guide-panel { overflow:visible; backdrop-filter:none; box-shadow:none; border:0; background:transparent; }
+.aetheria-app.aetheria-app :is(.topbar,.guide-panel .guide-visual) { border:0; }
+.aetheria-app.aetheria-app :is(.panel,.session-strip,.track-settings,.dropzone,.tuning-card,.stem-card,.upcoming-note,.guide-end,dialog,.transport,.now-note,.aetheria-string) { background:var(--aether-glass); border-color:var(--aether-border); }
+.aetheria-app.aetheria-app .guide-panel { background:transparent; }
+.aetheria-app.aetheria-app :is(.button.light,.record-button,.stem-button,.theme-toggle,.guide-fullscreen-button) { background:color-mix(in srgb,var(--aether-accent) 8%,transparent); color:var(--aether-ink); border-color:var(--aether-border); }
+.aetheria-app.aetheria-app :is(.eyebrow,.small-eyebrow,.section-number,.take-index) { color:var(--aether-accent); }
+.aetheria-app.aetheria-app dialog strong { color:var(--aether-ink); }
+.aetheria-app .nav-dot { background:var(--aether-accent); }
+.aetheria-app .shell-dialog { max-width:none; }
+.aetheria-app dialog .panel-heading h2 { font:600 14px Inter,sans-serif; margin:0; }
+.aetheria-app dialog .panel-heading { padding:20px 18px; }
+.aetheria-app dialog p { border-top:0; padding-top:0; }
+.aetheria-app.aetheria-app .topbar { background:transparent; }
+.aetheria-app .experience-dialog .nav-item { width:100%; height:auto; gap:12px; }
+.aetheria-app .sidebar-bottom { display:block; }
+.aetheria-app .toast { left:50%; max-width:calc(100% - 30px); }
+.aetheria-app .aetheria-strings { right:auto; }
+.aetheria-app input[type="range"] { accent-color:var(--aether-accent); background:var(--aether-border); }
+.aetheria-app input[type="range"]::-webkit-slider-thumb { background:var(--aether-accent); border-color:var(--aether-glass); box-shadow:0 0 0 1px var(--aether-border); }
+.aetheria-app input[type="range"]::-moz-range-thumb { background:var(--aether-accent); border-color:var(--aether-glass); }
+.aetheria-app .aetheria-string.is-sounding { background:color-mix(in srgb,var(--aether-accent) 16%,var(--aether-glass)); border-color:var(--aether-accent); box-shadow:0 0 20px color-mix(in srgb,var(--aether-accent) 27%,transparent); }
+.aetheria-app .traditional-guide .upcoming-guide { display:block; position:fixed; left:26px; top:240px; z-index:3; width:min(420px,calc(100% - 52px)); margin:0; }
+.aetheria-app .traditional-guide .upcoming-note { padding:10px 8px; }
+.aetheria-app .traditional-guide .upcoming-note strong { color:var(--aether-ink); font-size:20px; }
+.aetheria-app .traditional-guide :is(.upcoming-heading,.upcoming-string,.upcoming-finger,.guide-reading-tip) { color:var(--aether-muted); font-size:10px; }
+.aetheria-app .traditional-guide .upcoming-order { color:var(--aether-accent); }
+.aetheria-app .traditional-guide:has(#sheet-music:not([hidden])) .upcoming-guide { display:none; }
+.aetheria-app .traditional-guide .upcoming-guide { display:none; }
+.aetheria-app .traditional-guide .guide-visual { inset:230px 26px calc(var(--transport-clearance,158px) + 32px); height:auto; min-height:80px; border-radius:16px; background:var(--aether-glass); }
+.aetheria-app #sheet-music { z-index:2; bottom:calc(var(--transport-clearance,158px) + 32px); min-height:0; max-height:none; }
+.aetheria-app #sheet-music svg { display:block; width:100%; }
+@media(max-width:700px) {
+  .aetheria-app .traditional-guide .guide-visual { top:235px; left:16px; right:16px; }
+  .aetheria-app #sheet-music { top:235px; left:16px; right:16px; padding:12px; }
+}
+[data-theme="light"] .aetheria-app .aetheria-brand strong,
+[data-theme="light"] .aetheria-app .experience-dialog h2 { text-shadow:none; }
+[data-theme="light"] .aetheria-app .aetheria-brand i { box-shadow:none; }
+[data-theme="light"] .aetheria-app :is(.panel,.session-strip,.track-settings,.dropzone,.stem-card,.upcoming-note,.guide-end,dialog,.transport,.now-note,.aetheria-string) { box-shadow:0 6px 24px #423b3208; }
+[data-theme="light"] .aetheria-app :is(.button,.theme-toggle,.guide-fullscreen-button,.stem-button,.nav-item):hover { background:#ebe2d2; box-shadow:none; }
+[data-theme="light"] .aetheria-app .play-button { color:#faf7f0; box-shadow:none; }
+[data-theme="light"] .aetheria-app .play-button:hover { background:#705b3e; }
+[data-theme="light"] .aetheria-app :is(.segmented button.selected,.nav-item.active,.toggle-button.on) { background:#e9dfce; color:#665235; }
+[data-theme="light"] .aetheria-app .guide-panel .string-pill { background:#e9dfce!important; }
+[data-theme="light"] .aetheria-app :is(.input-footnote,.upload-circle,.badge,.session-icon,.file-icon,th) { background:#eee7db; }
+[data-theme="light"] .aetheria-app .aetheria-overlay { color:var(--aether-ink); }
+[data-theme="light"] .aetheria-app .aetheria-string.is-sounding { background:#e9dfce; box-shadow:none; }
+[data-theme="light"] .aetheria-app dialog::backdrop { background:#655b4938; backdrop-filter:blur(5px); }
+[data-theme="light"] .aetheria-app .dropzone:hover,
+[data-theme="light"] .aetheria-app .dragover { background:#eee7db!important; border-color:var(--aether-accent)!important; }
+[data-theme="light"] .aetheria-app .record-dot { background:#a37761; }
+.aetheria-app .playback-settings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.aetheria-app .main-playback-settings { position:fixed; right:26px; top:112px; width:440px; z-index:4; display:block; max-height:calc(100dvh - var(--transport-clearance,158px) - 200px); overflow:auto; }
+.aetheria-app .playback-panel-heading { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; margin-bottom:8px; border:1px solid var(--aether-border); border-radius:11px; background:var(--aether-glass); font-size:10px; }
+.aetheria-app .playback-panel-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.aetheria-app .main-playback-settings.is-minimized { width:210px; }
+.aetheria-app .main-playback-settings.is-minimized .playback-panel-heading { margin-bottom:0; }
+.aetheria-app :is(.playback-panel-heading,.stream-controls h3) > button { margin-left:auto; padding:5px 7px; border:1px solid var(--aether-border); border-radius:6px; background:transparent; color:var(--aether-ink); font:inherit; font-size:9px; cursor:pointer; }
+.aetheria-app :is(.playback-panel-heading,.stream-controls h3) > button:focus-visible { outline:2px solid var(--aether-accent); outline-offset:2px; }
+.aetheria-app .main-playback-settings .stream-controls { display:block; }
+.aetheria-app .main-playback-settings .stream-controls h3 { flex-wrap:wrap; margin:0; }
+.aetheria-app .stream-control-body { display:grid; grid-template-columns:minmax(0,1fr) 86px; align-items:center; gap:8px 10px; margin-top:12px; }
+.aetheria-app :is(.playback-panel-body,.stream-control-body)[hidden] { display:none; }
+.aetheria-app .tools-playback-settings { margin:0 0 20px; }
+.aetheria-app .automatic-settings { display:grid; gap:12px; padding:16px; margin:0 0 20px; border:1px solid var(--aether-border); border-radius:14px; background:var(--aether-glass); }
+.aetheria-app .automatic-settings label { display:flex; gap:10px; align-items:center; font-size:12px; line-height:1.6; }
+.aetheria-app .automatic-settings p { margin:0; font-size:11px; line-height:1.7; }
+.aetheria-app .automatic-settings .button { justify-self:start; }
+.aetheria-app :is(.instrument-settings,.automatic-settings) :is(select,input[type="number"]) { min-width:0; padding:8px; border:1px solid var(--aether-border); border-radius:8px; color:var(--aether-ink); background:var(--aether-glass); font:inherit; }
+.aetheria-app .automatic-settings input[type="number"] { width:110px; }
+.aetheria-app .instrument-settings { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:18px 0; }
+.aetheria-app .instrument-settings label { display:flex; flex-direction:column; gap:8px; font-size:12px; }
+.aetheria-app #string-tunings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; width:100%; }
+.aetheria-app .instrument-settings p { width:100%; margin:0; }
+.aetheria-app .aetheria-strings { width:min(calc(var(--string-count,4) * 128px),800px,calc(100% - 32px)); gap:clamp(3px,1vw,12px); }
+@media(max-width:500px) {
+  .aetheria-app .automatic-settings .bpm-correction { flex-wrap:wrap; }
+  .aetheria-app .aetheria-string strong { font-size:14px; }
+  .aetheria-app .aetheria-string span { font-size:6px; letter-spacing:0; overflow-wrap:anywhere; text-align:center; }
+  .aetheria-app .aetheria-string small { font-size:7px; text-align:center; }
+}
+.aetheria-app .stream-controls { display:grid; grid-template-columns:minmax(0,1fr) 86px; align-items:center; gap:8px 10px; padding:13px; background:var(--aether-glass); border:1px solid var(--aether-border); border-radius:14px; backdrop-filter:blur(16px); }
+.aetheria-app .stream-controls h3 { grid-column:1 / -1; display:flex; align-items:center; gap:7px; margin:0 0 4px; font-size:12px; font-weight:500; }
+.aetheria-app .stream-controls h3 .icon { width:15px; height:15px; color:var(--aether-accent); }
+.aetheria-app .stream-controls label { font-size:10px; color:var(--aether-muted); line-height:1.5; }
+.aetheria-app .stream-controls :is(input,select) { width:100%; min-width:0; font-size:11px; padding:6px; border:1px solid var(--aether-border); border-radius:6px; color:var(--aether-ink); background:var(--aether-glass); height:32px; }
+.aetheria-app .stream-controls :is(input,select):disabled { opacity:.4; cursor:default; }
+.aetheria-app .main-playback-settings .stream-controls { align-self:start; }
+.aetheria-app .instrumental-transport { grid-column:1 / -1; display:grid; gap:5px; padding-top:9px; border-top:1px solid var(--aether-border); }
+.aetheria-app .instrumental-transport label { display:flex; justify-content:space-between; gap:8px; }
+.aetheria-app .instrumental-start-row { display:grid; grid-template-columns:minmax(0,1fr) 86px; align-items:center; gap:10px; }
+.aetheria-app .midi-chorus-controls { grid-column:1 / -1; display:grid; gap:8px; padding-top:9px; border-top:1px solid var(--aether-border); }
+.aetheria-app .midi-chorus-controls .instrumental-start-row { grid-template-columns:minmax(0,1fr) 94px; }
+.aetheria-app .chorus-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.aetheria-app .chorus-actions button { flex:1; padding:8px 6px; border:1px solid var(--aether-border); border-radius:7px; background:color-mix(in srgb,var(--aether-accent) 8%,transparent); color:var(--aether-ink); font:inherit; font-size:9px; cursor:pointer; }
+.aetheria-app .chorus-actions button:disabled { opacity:.4; cursor:default; }
+.aetheria-app .chorus-actions button:not(:disabled):hover { border-color:var(--aether-accent); }
+.aetheria-app :is(.chorus-actions button,#midi-chorus-time):focus-visible { outline:2px solid var(--aether-accent); outline-offset:2px; }
+.aetheria-app #midi-chorus-status { color:var(--aether-muted); font-size:9px; line-height:1.6; }
+.aetheria-app .guide-panel .now-note.at-chorus { border-color:var(--aether-accent); box-shadow:0 0 22px color-mix(in srgb,var(--aether-accent) 30%,transparent); }
+.aetheria-app .current-chorus-cue { position:absolute; left:14px; top:-10px; padding:3px 7px; border:1px solid var(--aether-accent); border-radius:5px; background:var(--aether-glass); color:var(--aether-accent); font-size:8px; letter-spacing:1.5px; }
+.aetheria-app .instrumental-transport small { color:var(--aether-muted); font-size:9px; line-height:1.5; margin-bottom:6px; }
+.aetheria-app #main-instrumental-start { font-variant-numeric:tabular-nums; }
+.aetheria-app #main-instrumental-start:focus-visible { outline:2px solid var(--aether-accent); outline-offset:2px; }
+.aetheria-app .instrumental-transport output { color:var(--aether-ink); font-variant-numeric:tabular-nums; }
+.aetheria-app .instrumental-transport input[type="range"] { height:20px; padding:0; border:0; background:transparent; accent-color:var(--aether-accent); cursor:pointer; }
+@media(min-width:701px) and (max-width:900px) {
+  .aetheria-app .main-playback-settings { top:240px; width:350px; right:20px; }
+  .aetheria-app .stream-controls { grid-template-columns:minmax(0,1fr) 70px; padding:10px; gap:7px; }
+  .aetheria-app .stream-control-body { grid-template-columns:minmax(0,1fr) 70px; }
+}
+.aetheria-app .workspace-dialog .archive-entry { display:block; padding:22px 4px; }
+.aetheria-app .workspace-dialog .archive-entry[hidden] { display:none; }
+.aetheria-app .archive-filter-bar { margin:0 0 20px; }
+.aetheria-app .archive-filter-bar > .small-eyebrow { color:var(--aether-muted); font-size:9px; letter-spacing:2px; }
+.aetheria-app #archive-filters { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.aetheria-app .archive-filter { display:inline-flex; align-items:center; gap:8px; min-height:42px; max-width:100%; padding:8px 13px; border:1px solid var(--aether-border); border-radius:24px; background:var(--aether-glass); color:var(--aether-ink); font:inherit; font-size:11px; cursor:pointer; overflow-wrap:anywhere; text-align:left; }
+.aetheria-app .filter-count { color:var(--aether-muted); font-size:10px; font-variant-numeric:tabular-nums; }
+.aetheria-app .archive-filter:is(:hover,[aria-pressed="true"]) { border-color:var(--aether-accent); background:color-mix(in srgb,var(--aether-accent) 15%,var(--aether-glass)); }
+.aetheria-app .archive-filter[aria-pressed="true"] { box-shadow:0 0 0 1px var(--aether-accent); color:var(--aether-accent); }
+.aetheria-app .archive-filter:focus-visible { outline:2px solid var(--aether-accent); outline-offset:4px; }
+.aetheria-app #archive-filter-summary { margin:12px 0 0; color:var(--aether-muted); font-size:10px; line-height:1.6; }
+.aetheria-app .archive-heading { display:flex; align-items:flex-start; gap:14px; }
+.aetheria-app .archive-heading h3 { line-height:1.6; overflow-wrap:anywhere; }
+.aetheria-app .archive-heading .take-index { padding-top:4px; }
+.aetheria-app .archive-heading .take-info { min-width:0; }
+.aetheria-app .emotion-badge { flex-shrink:0; max-width:35%; overflow-wrap:anywhere; border:1px solid var(--aether-border); background:color-mix(in srgb,var(--aether-accent) 8%,transparent); color:var(--aether-accent); padding:6px 10px; border-radius:20px; font-size:10px; line-height:1.5; }
+.aetheria-app .archive-playback { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:18px 0; }
+.aetheria-app .archive-playback audio { width:min(360px,100%); height:38px; }
+.aetheria-app .archive-sample-note { margin:10px 0 0 24px; padding:0; border:0; font-size:10px; color:var(--aether-muted); }
+.aetheria-app .archive-moment { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:8px 12px; border:1px solid var(--aether-border); border-radius:9px; color:var(--aether-muted); background:color-mix(in srgb,var(--aether-accent) 7%,transparent); font-size:11px; }
+.aetheria-app .archive-moment .icon { width:15px; height:15px; color:var(--aether-accent); }
+.aetheria-app .archive-moment strong { margin-left:8px; color:var(--aether-accent); font-variant-numeric:tabular-nums; }
+.aetheria-app .archive-moment:hover { border-color:var(--aether-accent); background:color-mix(in srgb,var(--aether-accent) 15%,transparent); }
+.aetheria-app .archive-play-song { border-color:var(--aether-accent); }
+.aetheria-app .archive-moment-editor { grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:12px; border:1px solid var(--aether-border); border-radius:10px; }
+.aetheria-app .archive-moment-editor label { width:130px; }
+.aetheria-app .archive-moment-editor small { color:var(--aether-muted); font-size:10px; line-height:1.6; }
+.aetheria-app .archive-reflection { display:grid; grid-template-columns:minmax(140px,1fr) minmax(0,2fr); gap:14px; }
+.aetheria-app .archive-reflection label { display:flex; flex-direction:column; gap:8px; font-size:11px; color:var(--aether-muted); }
+.aetheria-app .archive-reflection :is(input,textarea) { width:100%; min-width:0; border:1px solid var(--aether-border); background:var(--aether-glass); border-radius:9px; padding:11px 12px; font:inherit; font-size:12px; line-height:1.7; color:var(--aether-ink); }
+.aetheria-app .archive-reflection textarea { resize:vertical; min-height:100px; }
+.aetheria-app .archive-reflection :is(input,textarea)::placeholder { color:var(--aether-muted); opacity:.8; }
+.aetheria-app .archive-reflection :is(input,textarea):focus-visible { outline:2px solid var(--aether-accent); outline-offset:3px; }
+.aetheria-app .archive-save { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.aetheria-app .archive-status { color:var(--aether-muted); font-size:10px; line-height:1.7; }
+.aetheria-app .library-hint { line-height:1.8; }
+@media(max-width:700px) {
+  .aetheria-app .main-playback-settings { top:142px; bottom:auto; left:auto; right:12px; width:calc(100% - 24px); max-height:calc(100dvh - var(--transport-clearance,180px) - 225px); }
+  .aetheria-app .main-playback-settings.is-minimized { width:210px; }
+  .aetheria-app .stream-control-body { grid-template-columns:minmax(0,1fr) 72px; gap:6px; }
+  .aetheria-app .stream-controls { grid-template-columns:minmax(0,1fr) 72px; padding:10px; gap:6px; }
+  .aetheria-app .stream-controls h3 { font-size:11px; }
+  .aetheria-app .stream-controls label { font-size:9px; }
+  .aetheria-app .stream-controls :is(input,select) { font-size:10px; }
+  .aetheria-app .tools-playback-settings { grid-template-columns:1fr; }
+  .aetheria-app .library-panel { padding:12px; }
+  .aetheria-app .archive-heading { flex-wrap:wrap; gap:8px; }
+  .aetheria-app .archive-heading .take-info { flex-basis:calc(100% - 32px); }
+  .aetheria-app .emotion-badge { max-width:100%; margin-left:24px; }
+  .aetheria-app .archive-reflection { grid-template-columns:1fr; }
+  .aetheria-app .archive-save { flex-wrap:wrap; }
+  .aetheria-app .topbar { padding:17px 16px; align-items:flex-start; min-height:125px; }
+  .aetheria-app .aetheria-brand strong { font-size:22px; }
+  .aetheria-brand > span { font-size:7px; letter-spacing:1.4px; }
+  .aetheria-app .topbar-actions { gap:6px; flex-wrap:wrap; justify-content:flex-end; max-width:175px; }
+  .aetheria-app .topbar-actions :is(.button,.theme-toggle) { padding:7px 9px; height:32px; font-size:10px; }
+  .aetheria-app #sound-toggle span { display:none; }
+  .aetheria-app .guide-panel .now-note { top:122px; left:16px; width:calc(100% - 32px); max-width:340px; }
+  .aetheria-app .transport { height:auto; min-height:176px; bottom:12px; width:calc(100% - 24px); padding:10px 12px; gap:10px; }
+  .aetheria-app .main-transport-row { gap:8px; flex-wrap:wrap; justify-content:space-between; }
+  .aetheria-app .instrumental-transport-row { gap:10px; padding-top:8px; }
+  .aetheria-app .instrumental-progress-area label { font-size:9px; }
+  .aetheria-app .instrumental-progress-area small { font-size:8px; }
+  .aetheria-app .transport-main { gap:6px; }
+  .aetheria-app .midi-play-button { min-width:38px; height:38px; padding:4px 6px; }
+  .aetheria-app .transport-time { font-size:10px; }
+  .aetheria-app .progress-area { display:block; flex:1; min-width:100px; order:0; }
+  .aetheria-app .progress-area > div { font-size:8px; }
+  .aetheria-app #playing-status { display:none; }
+  .aetheria-app .tempo-control { margin:0; }
+  .aetheria-app .tempo-control > span { display:none; }
+  .aetheria-app .record-actions { padding-left:8px; }
+  .aetheria-app .tempo-control,.aetheria-app .toggle-button { order:1; }
+  .aetheria-app .record-actions { order:1; margin-left:0; }
+  .aetheria-app .record-actions .button { padding:0 9px; height:32px; min-width:0; }
+  .aetheria-app .aetheria-strings { gap:4px; }
+  .aetheria-app .aetheria-string { padding:4px 3px; }
+  .aetheria-app .aetheria-string span { font-size:7px; }
+  .aetheria-app .aetheria-string small { font-size:8px; }
+  .aetheria-app .right-stack { grid-template-columns:1fr; }
+  .aetheria-app .shell-dialog { padding:24px 18px; }
+  .aetheria-app .session-meta { margin:0; }
+  .aetheria-app .track-settings { flex-wrap:wrap; }
+  .aetheria-app .track-settings label { flex:1; min-width:120px; }
+  .aetheria-app .workspace-dialog .take-row { flex-wrap:wrap; }
+  .aetheria-app .setup-panel { overflow:auto; }
+  .aetheria-app .experience-dialog { padding:28px 24px; }
+}
